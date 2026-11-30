@@ -12,6 +12,7 @@ import ShagunWheelModal from './ShagunWheelModal';
 import FestivePreOrderModal from './FestivePreOrderModal';
 import BoxPersonalizerModal from './BoxPersonalizerModal';
 import HalwaiDeskModal from './HalwaiDeskModal';
+import AllergenDietaryModal from './AllergenDietaryModal';
 
 export default function Navbar() {
   const { totalItems, setIsCartOpen, setIsOrderTrackerOpen } = useCart();
@@ -24,6 +25,7 @@ export default function Navbar() {
   const [isPreOrderOpen, setIsPreOrderOpen] = useState(false);
   const [isPersonalizerOpen, setIsPersonalizerOpen] = useState(false);
   const [isAdvisoryOpen, setIsAdvisoryOpen] = useState(false);
+  const [isAllergenOpen, setIsAllergenOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -36,6 +38,7 @@ export default function Navbar() {
   const navLinks = [
     { label: 'Sweets & Savories', href: '/#products' },
     { label: 'Custom Box Studio', href: '/#custom-builder' },
+    { label: 'Wedding Favors & Bars', href: '/weddings' },
     { label: 'Tasting Lounge & Tours', href: '/experience' },
     { label: 'Shahi Subscriptions', href: '/subscriptions' },
     { label: 'Corporate Gifting', href: '/gifting' },
@@ -57,6 +60,15 @@ export default function Navbar() {
             </span>
           </div>
           <div className="hidden md:flex items-center gap-4 text-cream/90 text-xs">
+            <button
+              onClick={() => setIsAllergenOpen(true)}
+              className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 hover:bg-emerald-600 text-emerald-300 hover:text-white font-bold transition-all border border-emerald-400/40"
+              title="Dietary & Allergen Intelligence"
+            >
+              <Compass className="w-3 h-3" />
+              <span>Allergen Safe</span>
+            </button>
+            <span className="text-gold/40">|</span>
             <button
               onClick={() => setIsAdvisoryOpen(true)}
               className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-saffron/20 hover:bg-saffron text-gold hover:text-white font-bold transition-all border border-saffron/40"
@@ -345,6 +357,12 @@ export default function Navbar() {
       <HalwaiDeskModal
         isOpen={isAdvisoryOpen}
         onClose={() => setIsAdvisoryOpen(false)}
+      />
+
+      {/* Dietary & Allergen Matrix Modal */}
+      <AllergenDietaryModal
+        isOpen={isAllergenOpen}
+        onClose={() => setIsAllergenOpen(false)}
       />
     </header>
   );

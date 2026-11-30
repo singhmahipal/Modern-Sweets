@@ -123,6 +123,14 @@ export default function Footer() {
               </li>
               <li>
                 <Link
+                  href="/weddings"
+                  className="hover:text-saffron transition-colors"
+                >
+                  Royal Wedding Trousseaus & Live Bars
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/experience"
                   className="hover:text-saffron transition-colors"
                 >

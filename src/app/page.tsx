@@ -17,6 +17,7 @@ import FestiveGifting from '@/components/FestiveGifting';
 import FestiveCalendar from '@/components/FestiveCalendar';
 import PurityPromise from '@/components/PurityPromise';
 import SweetCareGuide from '@/components/SweetCareGuide';
+import PurityCertificationsHub from '@/components/PurityCertificationsHub';
 import SweetProvenanceMap from '@/components/SweetProvenanceMap';
 import MithaiPairings from '@/components/MithaiPairings';
 import LiveBatchTracker from '@/components/LiveBatchTracker';
@@ -90,6 +91,9 @@ export default function Home() {
 
             {/* Purity & Hygiene Promise */}
             <PurityPromise />
+
+            {/* The Golden Seal of Purity & Lab Reports Hub */}
+            <PurityCertificationsHub />
 
             {/* ✨ Day 6: Master Halwai Sweet Care, Storage & Reheating Guide */}
             <SweetCareGuide />
