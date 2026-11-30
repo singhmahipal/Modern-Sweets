@@ -11,6 +11,7 @@ import GiftCardModal from './GiftCardModal';
 import ShagunWheelModal from './ShagunWheelModal';
 import FestivePreOrderModal from './FestivePreOrderModal';
 import BoxPersonalizerModal from './BoxPersonalizerModal';
+import HalwaiDeskModal from './HalwaiDeskModal';
 
 export default function Navbar() {
   const { totalItems, setIsCartOpen, setIsOrderTrackerOpen } = useCart();
@@ -22,6 +23,7 @@ export default function Navbar() {
   const [isWheelOpen, setIsWheelOpen] = useState(false);
   const [isPreOrderOpen, setIsPreOrderOpen] = useState(false);
   const [isPersonalizerOpen, setIsPersonalizerOpen] = useState(false);
+  const [isAdvisoryOpen, setIsAdvisoryOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -34,6 +36,7 @@ export default function Navbar() {
   const navLinks = [
     { label: 'Sweets & Savories', href: '/#products' },
     { label: 'Custom Box Studio', href: '/#custom-builder' },
+    { label: 'Tasting Lounge & Tours', href: '/experience' },
     { label: 'Shahi Subscriptions', href: '/subscriptions' },
     { label: 'Corporate Gifting', href: '/gifting' },
     { label: 'Halwai Journal', href: '/journal' },
@@ -54,6 +57,15 @@ export default function Navbar() {
             </span>
           </div>
           <div className="hidden md:flex items-center gap-4 text-cream/90 text-xs">
+            <button
+              onClick={() => setIsAdvisoryOpen(true)}
+              className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-saffron/20 hover:bg-saffron text-gold hover:text-white font-bold transition-all border border-saffron/40"
+              title="Speak with Master Halwai"
+            >
+              <Phone className="w-3 h-3" />
+              <span>Halwai Desk</span>
+            </button>
+            <span className="text-gold/40">|</span>
             <button
               onClick={() => setIsPreOrderOpen(true)}
               className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500 hover:bg-amber-600 text-dark-brown font-bold transition-all shadow-sm"
@@ -327,6 +339,12 @@ export default function Navbar() {
       <BoxPersonalizerModal
         isOpen={isPersonalizerOpen}
         onClose={() => setIsPersonalizerOpen(false)}
+      />
+
+      {/* Live Master Halwai Advisory Desk */}
+      <HalwaiDeskModal
+        isOpen={isAdvisoryOpen}
+        onClose={() => setIsAdvisoryOpen(false)}
       />
     </header>
   );

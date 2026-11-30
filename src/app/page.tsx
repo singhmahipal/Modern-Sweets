@@ -17,6 +17,7 @@ import FestiveGifting from '@/components/FestiveGifting';
 import FestiveCalendar from '@/components/FestiveCalendar';
 import PurityPromise from '@/components/PurityPromise';
 import SweetCareGuide from '@/components/SweetCareGuide';
+import SweetProvenanceMap from '@/components/SweetProvenanceMap';
 import MithaiPairings from '@/components/MithaiPairings';
 import LiveBatchTracker from '@/components/LiveBatchTracker';
 import PincodeEstimator from '@/components/PincodeEstimator';
@@ -77,6 +78,9 @@ export default function Home() {
 
             {/* Master Halwai Kitchen Reels */}
             <HalwaiReels />
+
+            {/* Mithai Provenance & Regional Roots Map */}
+            <SweetProvenanceMap />
 
             {/* Royal Festive & Corporate Gifting */}
             <FestiveGifting />

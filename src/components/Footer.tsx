@@ -123,6 +123,14 @@ export default function Footer() {
               </li>
               <li>
                 <Link
+                  href="/experience"
+                  className="hover:text-saffron transition-colors"
+                >
+                  Tasting Flights & Kitchen Tours
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/subscriptions"
                   className="hover:text-saffron transition-colors"
                 >
