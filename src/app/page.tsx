@@ -18,6 +18,7 @@ import FestiveCalendar from '@/components/FestiveCalendar';
 import PurityPromise from '@/components/PurityPromise';
 import SweetCareGuide from '@/components/SweetCareGuide';
 import TempleBhogSection from '@/components/TempleBhogSection';
+import FestivalMuhuratPlanner from '@/components/FestivalMuhuratPlanner';
 import PurityCertificationsHub from '@/components/PurityCertificationsHub';
 import SweetProvenanceMap from '@/components/SweetProvenanceMap';
 import MithaiPairings from '@/components/MithaiPairings';
@@ -89,6 +90,9 @@ export default function Home() {
 
             {/* ✨ Day 5: Traditional Sweets Across the 6 Indian Seasons */}
             <FestiveCalendar />
+
+            {/* Auspicious Muhurat & Panchang Gifting Planner */}
+            <FestivalMuhuratPlanner />
 
             {/* Sanctified Temple Bhog & Chappan Bhog Platters */}
             <TempleBhogSection />

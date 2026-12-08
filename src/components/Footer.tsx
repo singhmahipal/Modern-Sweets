@@ -123,6 +123,14 @@ export default function Footer() {
               </li>
               <li>
                 <Link
+                  href="/savories"
+                  className="hover:text-saffron transition-colors"
+                >
+                  Royal Namkeen &amp; High-Chai Farsan
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/global"
                   className="hover:text-saffron transition-colors"
                 >

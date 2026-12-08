@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ShoppingBag, Phone, Menu, X, Sparkles, MessageCircle, Heart, Truck, Gift, Compass, Crown } from 'lucide-react';
+import { ShoppingBag, Phone, Menu, X, Sparkles, MessageCircle, Heart, Truck, Gift, Compass, Crown, Scale } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { useWishlist } from '@/context/WishlistContext';
 import MithaiRecommenderModal from './MithaiRecommenderModal';
@@ -14,6 +14,7 @@ import BoxPersonalizerModal from './BoxPersonalizerModal';
 import HalwaiDeskModal from './HalwaiDeskModal';
 import AllergenDietaryModal from './AllergenDietaryModal';
 import LoyaltyClubModal from './LoyaltyClubModal';
+import SweetComparatorModal from './SweetComparatorModal';
 
 export default function Navbar() {
   const { totalItems, setIsCartOpen, setIsOrderTrackerOpen } = useCart();
@@ -28,6 +29,7 @@ export default function Navbar() {
   const [isAdvisoryOpen, setIsAdvisoryOpen] = useState(false);
   const [isAllergenOpen, setIsAllergenOpen] = useState(false);
   const [isLoyaltyOpen, setIsLoyaltyOpen] = useState(false);
+  const [isCompareOpen, setIsCompareOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -39,9 +41,10 @@ export default function Navbar() {
 
   const navLinks = [
     { label: 'Sweets', href: '/#products' },
+    { label: 'Namkeen', href: '/savories' },
     { label: 'Box Studio', href: '/#custom-builder' },
     { label: 'Weddings', href: '/weddings' },
-    { label: 'Tasting Tours', href: '/experience' },
+    { label: 'Tours', href: '/experience' },
     { label: 'Global NRI', href: '/global' },
     { label: 'Subscriptions', href: '/subscriptions' },
     { label: 'Corporate', href: '/gifting' },
@@ -62,7 +65,16 @@ export default function Navbar() {
               <strong>Festive Season Special:</strong> Free Express Delivery on orders above ₹999 across India!
             </span>
           </div>
-          <div className="hidden md:flex items-center gap-4 text-cream/90 text-xs">
+          <div className="hidden md:flex items-center gap-3 text-cream/90 text-xs">
+            <button
+              onClick={() => setIsCompareOpen(true)}
+              className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/20 text-cream font-bold transition-all border border-gold/30"
+              title="Compare Sweets Side-by-Side"
+            >
+              <Scale className="w-3 h-3 text-gold" />
+              <span>Compare Mithai</span>
+            </button>
+            <span className="text-gold/40">|</span>
             <button
               onClick={() => setIsLoyaltyOpen(true)}
               className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gold/20 hover:bg-gold text-gold hover:text-dark-brown font-bold transition-all border border-gold/40"
@@ -161,12 +173,12 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Nav Links */}
-          <div className="hidden xl:flex items-center gap-6">
+          <div className="hidden xl:flex items-center gap-4">
             {navLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
-                className="text-xs font-bold text-dark-brown/90 hover:text-saffron transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-saffron hover:after:w-full after:transition-all after:duration-300"
+                className="text-xs font-bold whitespace-nowrap text-dark-brown/90 hover:text-saffron transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-saffron hover:after:w-full after:transition-all after:duration-300"
               >
                 {link.label}
               </a>
@@ -270,6 +282,16 @@ export default function Navbar() {
                 </a>
               ))}
               <div className="pt-2 flex flex-col gap-2.5">
+                <button
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    setIsCompareOpen(true);
+                  }}
+                  className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-bold bg-cream text-dark-brown border border-gold/40 shadow-sm"
+                >
+                  <Scale className="w-4 h-4 text-saffron" />
+                  <span>Compare Sweets &amp; Profiles</span>
+                </button>
                 <button
                   onClick={() => {
                     setMobileMenuOpen(false);
@@ -391,6 +413,12 @@ export default function Navbar() {
       <LoyaltyClubModal
         isOpen={isLoyaltyOpen}
         onClose={() => setIsLoyaltyOpen(false)}
+      />
+
+      {/* Side-by-Side Sweet Tasting Comparator Modal */}
+      <SweetComparatorModal
+        isOpen={isCompareOpen}
+        onClose={() => setIsCompareOpen(false)}
       />
     </header>
   );
