@@ -123,6 +123,14 @@ export default function Footer() {
               </li>
               <li>
                 <Link
+                  href="/global"
+                  className="hover:text-saffron transition-colors"
+                >
+                  Worldwide NRI Air-Express
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/weddings"
                   className="hover:text-saffron transition-colors"
                 >

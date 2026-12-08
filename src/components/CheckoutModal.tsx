@@ -83,8 +83,23 @@ export default function CheckoutModal() {
       const discount = Math.round(subtotal * 0.15);
       setAppliedDiscount(discount);
       setCouponSuccess('Coupon FESTIVE applied: 15% Royal Off!');
+    } else if (code === 'PARIVAAR150') {
+      if (subtotal < 1000) {
+        setCouponError('PARIVAAR150 requires minimum order value of ₹1,000.');
+        return;
+      }
+      setAppliedDiscount(150);
+      setCouponSuccess('Coupon PARIVAAR150 applied: Flat ₹150 Parivaar Reward Off!');
+    } else if (code === 'SHAHIGOLD') {
+      if (subtotal < 1500) {
+        setCouponError('SHAHIGOLD requires minimum order value of ₹1,500.');
+        return;
+      }
+      const discount = Math.round(subtotal * 0.2);
+      setAppliedDiscount(discount);
+      setCouponSuccess('Coupon SHAHIGOLD applied: 20% Maharaja Heera Grant!');
     } else {
-      setCouponError('Invalid coupon code. Try SHUBH10 or SWEET100.');
+      setCouponError('Invalid coupon code. Try SHUBH10, SWEET100, or Parivaar Club codes.');
     }
   };
 

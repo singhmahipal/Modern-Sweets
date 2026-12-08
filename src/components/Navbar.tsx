@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ShoppingBag, Phone, Menu, X, Sparkles, MessageCircle, Heart, Truck, Gift, Compass } from 'lucide-react';
+import { ShoppingBag, Phone, Menu, X, Sparkles, MessageCircle, Heart, Truck, Gift, Compass, Crown } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { useWishlist } from '@/context/WishlistContext';
 import MithaiRecommenderModal from './MithaiRecommenderModal';
@@ -13,6 +13,7 @@ import FestivePreOrderModal from './FestivePreOrderModal';
 import BoxPersonalizerModal from './BoxPersonalizerModal';
 import HalwaiDeskModal from './HalwaiDeskModal';
 import AllergenDietaryModal from './AllergenDietaryModal';
+import LoyaltyClubModal from './LoyaltyClubModal';
 
 export default function Navbar() {
   const { totalItems, setIsCartOpen, setIsOrderTrackerOpen } = useCart();
@@ -26,6 +27,7 @@ export default function Navbar() {
   const [isPersonalizerOpen, setIsPersonalizerOpen] = useState(false);
   const [isAdvisoryOpen, setIsAdvisoryOpen] = useState(false);
   const [isAllergenOpen, setIsAllergenOpen] = useState(false);
+  const [isLoyaltyOpen, setIsLoyaltyOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -36,16 +38,17 @@ export default function Navbar() {
   }, []);
 
   const navLinks = [
-    { label: 'Sweets & Savories', href: '/#products' },
-    { label: 'Custom Box Studio', href: '/#custom-builder' },
-    { label: 'Wedding Favors & Bars', href: '/weddings' },
-    { label: 'Tasting Lounge & Tours', href: '/experience' },
-    { label: 'Shahi Subscriptions', href: '/subscriptions' },
-    { label: 'Corporate Gifting', href: '/gifting' },
-    { label: 'Halwai Journal', href: '/journal' },
-    { label: 'Our Stores', href: '/stores' },
-    { label: 'Our Story', href: '/about' },
-    { label: 'Customer Care', href: '/support' },
+    { label: 'Sweets', href: '/#products' },
+    { label: 'Box Studio', href: '/#custom-builder' },
+    { label: 'Weddings', href: '/weddings' },
+    { label: 'Tasting Tours', href: '/experience' },
+    { label: 'Global NRI', href: '/global' },
+    { label: 'Subscriptions', href: '/subscriptions' },
+    { label: 'Corporate', href: '/gifting' },
+    { label: 'Journal', href: '/journal' },
+    { label: 'Stores', href: '/stores' },
+    { label: 'Story', href: '/about' },
+    { label: 'Care', href: '/support' },
   ];
 
   return (
@@ -60,6 +63,15 @@ export default function Navbar() {
             </span>
           </div>
           <div className="hidden md:flex items-center gap-4 text-cream/90 text-xs">
+            <button
+              onClick={() => setIsLoyaltyOpen(true)}
+              className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gold/20 hover:bg-gold text-gold hover:text-dark-brown font-bold transition-all border border-gold/40"
+              title="Shahi Parivaar Loyalty Rewards"
+            >
+              <Crown className="w-3 h-3" />
+              <span>Shagun Rewards</span>
+            </button>
+            <span className="text-gold/40">|</span>
             <button
               onClick={() => setIsAllergenOpen(true)}
               className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 hover:bg-emerald-600 text-emerald-300 hover:text-white font-bold transition-all border border-emerald-400/40"
@@ -261,6 +273,16 @@ export default function Navbar() {
                 <button
                   onClick={() => {
                     setMobileMenuOpen(false);
+                    setIsLoyaltyOpen(true);
+                  }}
+                  className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-bold bg-dark-brown text-gold border border-gold/40 shadow-sm"
+                >
+                  <Crown className="w-4 h-4" />
+                  <span>Shahi Parivaar Rewards Club</span>
+                </button>
+                <button
+                  onClick={() => {
+                    setMobileMenuOpen(false);
                     setIsWheelOpen(true);
                   }}
                   className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-saffron to-gold text-white shadow-sm"
@@ -363,6 +385,12 @@ export default function Navbar() {
       <AllergenDietaryModal
         isOpen={isAllergenOpen}
         onClose={() => setIsAllergenOpen(false)}
+      />
+
+      {/* Shahi Parivaar Loyalty & Rewards Club Modal */}
+      <LoyaltyClubModal
+        isOpen={isLoyaltyOpen}
+        onClose={() => setIsLoyaltyOpen(false)}
       />
     </header>
   );
