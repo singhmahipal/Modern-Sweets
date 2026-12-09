@@ -120,6 +120,14 @@ export default function Navbar() {
               <span>Spin for Shagun</span>
             </button>
             <span className="text-gold/40">|</span>
+            <Link
+              href="/recipes"
+              className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/20 text-gold font-bold transition-all border border-gold/30"
+              title="Heirloom Halwai Recipe Vault"
+            >
+              <span>Recipes</span>
+            </Link>
+            <span className="text-gold/40">|</span>
             <button
               onClick={() => setIsOrderTrackerOpen(true)}
               className="flex items-center gap-1.5 hover:text-saffron transition-colors"
@@ -281,6 +289,13 @@ export default function Navbar() {
                   {link.label}
                 </a>
               ))}
+              <Link
+                href="/recipes"
+                onClick={() => setMobileMenuOpen(false)}
+                className="text-sm font-semibold text-saffron hover:text-dark-brown py-2 border-b border-cream-dark/60"
+              >
+                Heirloom Recipe Vault
+              </Link>
               <div className="pt-2 flex flex-col gap-2.5">
                 <button
                   onClick={() => {

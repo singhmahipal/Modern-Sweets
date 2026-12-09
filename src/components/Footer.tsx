@@ -171,6 +171,14 @@ export default function Footer() {
               </li>
               <li>
                 <Link
+                  href="/recipes"
+                  className="hover:text-saffron transition-colors"
+                >
+                  Generational Recipe Vault
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/journal"
                   className="hover:text-saffron transition-colors"
                 >

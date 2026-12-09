@@ -20,6 +20,8 @@ import SweetCareGuide from '@/components/SweetCareGuide';
 import TempleBhogSection from '@/components/TempleBhogSection';
 import FestivalMuhuratPlanner from '@/components/FestivalMuhuratPlanner';
 import PurityCertificationsHub from '@/components/PurityCertificationsHub';
+import FarmToKadhaiLedger from '@/components/FarmToKadhaiLedger';
+import BulkQuoteEstimator from '@/components/BulkQuoteEstimator';
 import SweetProvenanceMap from '@/components/SweetProvenanceMap';
 import MithaiPairings from '@/components/MithaiPairings';
 import LiveBatchTracker from '@/components/LiveBatchTracker';
@@ -88,6 +90,9 @@ export default function Home() {
             {/* Royal Festive & Corporate Gifting */}
             <FestiveGifting />
 
+            {/* Celebration Bulk Budget & Return-Gift Estimator */}
+            <BulkQuoteEstimator />
+
             {/* ✨ Day 5: Traditional Sweets Across the 6 Indian Seasons */}
             <FestiveCalendar />
 
@@ -102,6 +107,9 @@ export default function Home() {
 
             {/* The Golden Seal of Purity & Lab Reports Hub */}
             <PurityCertificationsHub />
+
+            {/* Farm-to-Kadhai Daily Traceability Ledger */}
+            <FarmToKadhaiLedger />
 
             {/* ✨ Day 6: Master Halwai Sweet Care, Storage & Reheating Guide */}
             <SweetCareGuide />
