@@ -24,6 +24,7 @@ import FarmToKadhaiLedger from '@/components/FarmToKadhaiLedger';
 import BulkQuoteEstimator from '@/components/BulkQuoteEstimator';
 import SweetProvenanceMap from '@/components/SweetProvenanceMap';
 import MithaiPairings from '@/components/MithaiPairings';
+import TastingSamplerSection from '@/components/TastingSamplerSection';
 import LiveBatchTracker from '@/components/LiveBatchTracker';
 import PincodeEstimator from '@/components/PincodeEstimator';
 import Testimonials from '@/components/Testimonials';
@@ -68,6 +69,9 @@ export default function Home() {
 
             {/* Royal Mithai & Chai Pairings */}
             <MithaiPairings />
+
+            {/* ₹299 Curated 6-Piece Royal Tasting Sampler */}
+            <TastingSamplerSection />
 
             {/* Custom Box Builder Studio */}
             <CustomBoxBuilder />

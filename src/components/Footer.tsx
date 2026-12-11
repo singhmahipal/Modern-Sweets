@@ -171,6 +171,14 @@ export default function Footer() {
               </li>
               <li>
                 <Link
+                  href="/tableware"
+                  className="hover:text-saffron transition-colors"
+                >
+                  Brassware &amp; Shagun Serveware
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/recipes"
                   className="hover:text-saffron transition-colors"
                 >

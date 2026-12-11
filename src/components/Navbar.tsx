@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ShoppingBag, Phone, Menu, X, Sparkles, MessageCircle, Heart, Truck, Gift, Compass, Crown, Scale } from 'lucide-react';
+import { ShoppingBag, Phone, Menu, X, Sparkles, MessageCircle, Heart, Truck, Gift, Compass, Crown, Scale, Users } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { useWishlist } from '@/context/WishlistContext';
 import MithaiRecommenderModal from './MithaiRecommenderModal';
@@ -15,6 +15,7 @@ import HalwaiDeskModal from './HalwaiDeskModal';
 import AllergenDietaryModal from './AllergenDietaryModal';
 import LoyaltyClubModal from './LoyaltyClubModal';
 import SweetComparatorModal from './SweetComparatorModal';
+import GroupGiftingModal from './GroupGiftingModal';
 
 export default function Navbar() {
   const { totalItems, setIsCartOpen, setIsOrderTrackerOpen } = useCart();
@@ -30,6 +31,7 @@ export default function Navbar() {
   const [isAllergenOpen, setIsAllergenOpen] = useState(false);
   const [isLoyaltyOpen, setIsLoyaltyOpen] = useState(false);
   const [isCompareOpen, setIsCompareOpen] = useState(false);
+  const [isGroupGiftingOpen, setIsGroupGiftingOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -127,6 +129,23 @@ export default function Navbar() {
             >
               <span>Recipes</span>
             </Link>
+            <span className="text-gold/40">|</span>
+            <Link
+              href="/tableware"
+              className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/20 text-gold font-bold transition-all border border-gold/30"
+              title="Moradabad Brass & Kansa Serveware"
+            >
+              <span>Serveware</span>
+            </Link>
+            <span className="text-gold/40">|</span>
+            <button
+              onClick={() => setIsGroupGiftingOpen(true)}
+              className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-400/20 hover:bg-amber-400 text-gold hover:text-dark-brown font-bold transition-all border border-gold/40"
+              title="Multi-City Family Gift Dispatch"
+            >
+              <Users className="w-3 h-3" />
+              <span>Multi-City Gifts</span>
+            </button>
             <span className="text-gold/40">|</span>
             <button
               onClick={() => setIsOrderTrackerOpen(true)}
@@ -296,7 +315,24 @@ export default function Navbar() {
               >
                 Heirloom Recipe Vault
               </Link>
+              <Link
+                href="/tableware"
+                onClick={() => setMobileMenuOpen(false)}
+                className="text-sm font-semibold text-saffron hover:text-dark-brown py-2 border-b border-cream-dark/60"
+              >
+                Brassware &amp; Shagun Serveware
+              </Link>
               <div className="pt-2 flex flex-col gap-2.5">
+                <button
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    setIsGroupGiftingOpen(true);
+                  }}
+                  className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-bold bg-amber-50 text-dark-brown border border-gold/40 shadow-sm"
+                >
+                  <Users className="w-4 h-4 text-saffron" />
+                  <span>Multi-City Family Dispatch</span>
+                </button>
                 <button
                   onClick={() => {
                     setMobileMenuOpen(false);
@@ -434,6 +470,12 @@ export default function Navbar() {
       <SweetComparatorModal
         isOpen={isCompareOpen}
         onClose={() => setIsCompareOpen(false)}
+      />
+
+      {/* Multi-City Family & Corporate Group Gifting Modal */}
+      <GroupGiftingModal
+        isOpen={isGroupGiftingOpen}
+        onClose={() => setIsGroupGiftingOpen(false)}
       />
     </header>
   );
