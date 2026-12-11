@@ -21,6 +21,7 @@ import TempleBhogSection from '@/components/TempleBhogSection';
 import FestivalMuhuratPlanner from '@/components/FestivalMuhuratPlanner';
 import PurityCertificationsHub from '@/components/PurityCertificationsHub';
 import FarmToKadhaiLedger from '@/components/FarmToKadhaiLedger';
+import SustainabilityPledgeSection from '@/components/SustainabilityPledgeSection';
 import BulkQuoteEstimator from '@/components/BulkQuoteEstimator';
 import SweetProvenanceMap from '@/components/SweetProvenanceMap';
 import MithaiPairings from '@/components/MithaiPairings';
@@ -114,6 +115,9 @@ export default function Home() {
 
             {/* Farm-to-Kadhai Daily Traceability Ledger */}
             <FarmToKadhaiLedger />
+
+            {/* Zero-Waste Tin Return & Shagun Mango Grove Pledge */}
+            <SustainabilityPledgeSection />
 
             {/* ✨ Day 6: Master Halwai Sweet Care, Storage & Reheating Guide */}
             <SweetCareGuide />

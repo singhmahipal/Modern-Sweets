@@ -171,6 +171,14 @@ export default function Footer() {
               </li>
               <li>
                 <Link
+                  href="/academy"
+                  className="hover:text-saffron transition-colors"
+                >
+                  Halwai Culinary Academy
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/tableware"
                   className="hover:text-saffron transition-colors"
                 >

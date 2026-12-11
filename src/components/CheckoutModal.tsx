@@ -98,6 +98,13 @@ export default function CheckoutModal() {
       const discount = Math.round(subtotal * 0.2);
       setAppliedDiscount(discount);
       setCouponSuccess('Coupon SHAHIGOLD applied: 20% Maharaja Heera Grant!');
+    } else if (code === 'ECOSHAGUN50') {
+      if (subtotal < 500) {
+        setCouponError('ECOSHAGUN50 requires minimum order value of ₹500.');
+        return;
+      }
+      setAppliedDiscount(50);
+      setCouponSuccess('Coupon ECOSHAGUN50 applied: Flat ₹50 Eco-Tin Return Credit!');
     } else {
       setCouponError('Invalid coupon code. Try SHUBH10, SWEET100, or Parivaar Club codes.');
     }

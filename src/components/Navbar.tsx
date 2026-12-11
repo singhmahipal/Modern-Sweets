@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ShoppingBag, Phone, Menu, X, Sparkles, MessageCircle, Heart, Truck, Gift, Compass, Crown, Scale, Users } from 'lucide-react';
+import { ShoppingBag, Phone, Menu, X, Sparkles, MessageCircle, Heart, Truck, Gift, Compass, Crown, Scale, Users, Calculator } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { useWishlist } from '@/context/WishlistContext';
 import MithaiRecommenderModal from './MithaiRecommenderModal';
@@ -16,6 +16,7 @@ import AllergenDietaryModal from './AllergenDietaryModal';
 import LoyaltyClubModal from './LoyaltyClubModal';
 import SweetComparatorModal from './SweetComparatorModal';
 import GroupGiftingModal from './GroupGiftingModal';
+import GuestPortionCalculatorModal from './GuestPortionCalculatorModal';
 
 export default function Navbar() {
   const { totalItems, setIsCartOpen, setIsOrderTrackerOpen } = useCart();
@@ -32,6 +33,7 @@ export default function Navbar() {
   const [isLoyaltyOpen, setIsLoyaltyOpen] = useState(false);
   const [isCompareOpen, setIsCompareOpen] = useState(false);
   const [isGroupGiftingOpen, setIsGroupGiftingOpen] = useState(false);
+  const [isPortionCalcOpen, setIsPortionCalcOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -60,14 +62,14 @@ export default function Navbar() {
     <header className="sticky top-0 z-40 w-full transition-all duration-300">
       {/* Top Banner */}
       <div className="bg-gradient-to-r from-dark-brown via-[#4E342E] to-dark-brown text-gold-light py-2 px-4 text-xs sm:text-sm font-medium border-b border-gold/20">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-saffron animate-pulse" />
             <span>
               <strong>Festive Season Special:</strong> Free Express Delivery on orders above ₹999 across India!
             </span>
           </div>
-          <div className="hidden md:flex items-center gap-3 text-cream/90 text-xs">
+          <div className="hidden md:flex flex-wrap items-center justify-end gap-x-2.5 gap-y-1.5 text-cream/90 text-xs">
             <button
               onClick={() => setIsCompareOpen(true)}
               className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/20 text-cream font-bold transition-all border border-gold/30"
@@ -137,6 +139,23 @@ export default function Navbar() {
             >
               <span>Serveware</span>
             </Link>
+            <span className="text-gold/40">|</span>
+            <Link
+              href="/academy"
+              className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/20 text-gold font-bold transition-all border border-gold/30"
+              title="Halwai Culinary Academy"
+            >
+              <span>Academy</span>
+            </Link>
+            <span className="text-gold/40">|</span>
+            <button
+              onClick={() => setIsPortionCalcOpen(true)}
+              className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/20 text-cream font-bold transition-all border border-gold/30"
+              title="Guest Portion & Kg Planner"
+            >
+              <Calculator className="w-3 h-3 text-gold" />
+              <span>Kg Planner</span>
+            </button>
             <span className="text-gold/40">|</span>
             <button
               onClick={() => setIsGroupGiftingOpen(true)}
@@ -322,7 +341,24 @@ export default function Navbar() {
               >
                 Brassware &amp; Shagun Serveware
               </Link>
+              <Link
+                href="/academy"
+                onClick={() => setMobileMenuOpen(false)}
+                className="text-sm font-semibold text-saffron hover:text-dark-brown py-2 border-b border-cream-dark/60"
+              >
+                Halwai Culinary Academy
+              </Link>
               <div className="pt-2 flex flex-col gap-2.5">
+                <button
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    setIsPortionCalcOpen(true);
+                  }}
+                  className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-bold bg-cream text-dark-brown border border-gold/40 shadow-sm"
+                >
+                  <Calculator className="w-4 h-4 text-saffron" />
+                  <span>Guest Headcount &amp; Kg Planner</span>
+                </button>
                 <button
                   onClick={() => {
                     setMobileMenuOpen(false);
@@ -476,6 +512,12 @@ export default function Navbar() {
       <GroupGiftingModal
         isOpen={isGroupGiftingOpen}
         onClose={() => setIsGroupGiftingOpen(false)}
+      />
+
+      {/* Smart Guest Headcount & Kg Portion Planner Modal */}
+      <GuestPortionCalculatorModal
+        isOpen={isPortionCalcOpen}
+        onClose={() => setIsPortionCalcOpen(false)}
       />
     </header>
   );
