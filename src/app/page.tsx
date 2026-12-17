@@ -10,6 +10,7 @@ import RecentlyViewed from '@/components/RecentlyViewed';
 import CategoriesSection from '@/components/CategoriesSection';
 import ProductCatalog from '@/components/ProductCatalog';
 import CustomBoxBuilder from '@/components/CustomBoxBuilder';
+import BoxCraftGallery from '@/components/BoxCraftGallery';
 import HeritageSection from '@/components/HeritageSection';
 import HalwaiReels from '@/components/HalwaiReels';
 import StatsSection from '@/components/StatsSection';
@@ -77,6 +78,9 @@ export default function Home() {
 
             {/* Custom Box Builder Studio */}
             <CustomBoxBuilder />
+
+            {/* Four-Layer Craft & Keepsake Architecture */}
+            <BoxCraftGallery />
 
             {/* 40-Year Heritage & Story */}
             <HeritageSection />

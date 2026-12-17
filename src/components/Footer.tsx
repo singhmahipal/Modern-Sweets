@@ -171,6 +171,14 @@ export default function Footer() {
               </li>
               <li>
                 <Link
+                  href="/wellness"
+                  className="hover:text-saffron transition-colors"
+                >
+                  Zero-Sugar &amp; Wellness Apothecary
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/winter-specials"
                   className="hover:text-saffron transition-colors"
                 >

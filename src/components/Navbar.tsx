@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ShoppingBag, Phone, Menu, X, Sparkles, MessageCircle, Heart, Truck, Gift, Compass, Crown, Scale, Users, Calculator, Mail } from 'lucide-react';
+import { ShoppingBag, Phone, Menu, X, Sparkles, MessageCircle, Heart, Truck, Gift, Compass, Crown, Scale, Users, Calculator, Mail, Leaf } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { useWishlist } from '@/context/WishlistContext';
 import MithaiRecommenderModal from './MithaiRecommenderModal';
@@ -18,6 +18,7 @@ import SweetComparatorModal from './SweetComparatorModal';
 import GroupGiftingModal from './GroupGiftingModal';
 import GuestPortionCalculatorModal from './GuestPortionCalculatorModal';
 import ShagunLifafaModal from './ShagunLifafaModal';
+import DryFruitBarModal from './DryFruitBarModal';
 
 export default function Navbar() {
   const { totalItems, setIsCartOpen, setIsOrderTrackerOpen } = useCart();
@@ -36,6 +37,7 @@ export default function Navbar() {
   const [isGroupGiftingOpen, setIsGroupGiftingOpen] = useState(false);
   const [isPortionCalcOpen, setIsPortionCalcOpen] = useState(false);
   const [isLifafaOpen, setIsLifafaOpen] = useState(false);
+  const [isDryFruitBarOpen, setIsDryFruitBarOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -157,6 +159,23 @@ export default function Navbar() {
             >
               <span>Winter Gajak</span>
             </Link>
+            <span className="text-gold/40">|</span>
+            <Link
+              href="/wellness"
+              className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/20 hover:bg-emerald-600 text-emerald-300 hover:text-white font-bold transition-all border border-emerald-400/40"
+              title="Zero-Sugar & Low-GI Wellness Apothecary"
+            >
+              <Leaf className="w-3 h-3" />
+              <span>Zero-Sugar</span>
+            </Link>
+            <span className="text-gold/40">|</span>
+            <button
+              onClick={() => setIsDryFruitBarOpen(true)}
+              className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/20 text-gold font-bold transition-all border border-gold/30"
+              title="Build 4-Chamber Roasted Dry-Fruit Tray"
+            >
+              <span>Dry Fruit Bar</span>
+            </button>
             <span className="text-gold/40">|</span>
             <button
               onClick={() => setIsLifafaOpen(true)}
@@ -374,7 +393,24 @@ export default function Navbar() {
               >
                 Winter Gajak, Gond &amp; Pinni
               </Link>
+              <Link
+                href="/wellness"
+                onClick={() => setMobileMenuOpen(false)}
+                className="text-sm font-semibold text-emerald-700 hover:text-dark-brown py-2 border-b border-cream-dark/60"
+              >
+                Zero-Sugar &amp; Wellness Apothecary
+              </Link>
               <div className="pt-2 flex flex-col gap-2.5">
+                <button
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    setIsDryFruitBarOpen(true);
+                  }}
+                  className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-bold bg-amber-50 text-dark-brown border border-gold/40 shadow-sm"
+                >
+                  <Sparkles className="w-4 h-4 text-saffron" />
+                  <span>Build 4-Chamber Dry-Fruit Tray</span>
+                </button>
                 <button
                   onClick={() => {
                     setMobileMenuOpen(false);
@@ -560,6 +596,12 @@ export default function Navbar() {
       <ShagunLifafaModal
         isOpen={isLifafaOpen}
         onClose={() => setIsLifafaOpen(false)}
+      />
+
+      {/* Shahi 4-Chamber Roasted Dry-Fruit Bar Modal */}
+      <DryFruitBarModal
+        isOpen={isDryFruitBarOpen}
+        onClose={() => setIsDryFruitBarOpen(false)}
       />
     </header>
   );
