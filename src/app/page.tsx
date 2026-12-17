@@ -27,6 +27,7 @@ import SweetProvenanceMap from '@/components/SweetProvenanceMap';
 import MithaiPairings from '@/components/MithaiPairings';
 import TastingSamplerSection from '@/components/TastingSamplerSection';
 import LiveBatchTracker from '@/components/LiveBatchTracker';
+import HyperlocalDispatchMap from '@/components/HyperlocalDispatchMap';
 import PincodeEstimator from '@/components/PincodeEstimator';
 import Testimonials from '@/components/Testimonials';
 import FAQSection from '@/components/FAQSection';
@@ -121,6 +122,9 @@ export default function Home() {
 
             {/* ✨ Day 6: Master Halwai Sweet Care, Storage & Reheating Guide */}
             <SweetCareGuide />
+
+            {/* Active Pan-India Express Dispatch Corridors */}
+            <HyperlocalDispatchMap />
 
             {/* Pincode Delivery Estimator */}
             <section className="py-12 bg-cream">

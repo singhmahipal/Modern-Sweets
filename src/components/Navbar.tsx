@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ShoppingBag, Phone, Menu, X, Sparkles, MessageCircle, Heart, Truck, Gift, Compass, Crown, Scale, Users, Calculator } from 'lucide-react';
+import { ShoppingBag, Phone, Menu, X, Sparkles, MessageCircle, Heart, Truck, Gift, Compass, Crown, Scale, Users, Calculator, Mail } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { useWishlist } from '@/context/WishlistContext';
 import MithaiRecommenderModal from './MithaiRecommenderModal';
@@ -17,6 +17,7 @@ import LoyaltyClubModal from './LoyaltyClubModal';
 import SweetComparatorModal from './SweetComparatorModal';
 import GroupGiftingModal from './GroupGiftingModal';
 import GuestPortionCalculatorModal from './GuestPortionCalculatorModal';
+import ShagunLifafaModal from './ShagunLifafaModal';
 
 export default function Navbar() {
   const { totalItems, setIsCartOpen, setIsOrderTrackerOpen } = useCart();
@@ -34,6 +35,7 @@ export default function Navbar() {
   const [isCompareOpen, setIsCompareOpen] = useState(false);
   const [isGroupGiftingOpen, setIsGroupGiftingOpen] = useState(false);
   const [isPortionCalcOpen, setIsPortionCalcOpen] = useState(false);
+  const [isLifafaOpen, setIsLifafaOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -147,6 +149,23 @@ export default function Navbar() {
             >
               <span>Academy</span>
             </Link>
+            <span className="text-gold/40">|</span>
+            <Link
+              href="/winter-specials"
+              className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-saffron/25 hover:bg-saffron text-gold hover:text-white font-bold transition-all border border-saffron/40"
+              title="Winter Gajak, Gond Ladoo & Pinni"
+            >
+              <span>Winter Gajak</span>
+            </Link>
+            <span className="text-gold/40">|</span>
+            <button
+              onClick={() => setIsLifafaOpen(true)}
+              className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/20 text-gold font-bold transition-all border border-gold/30"
+              title="Custom Shagun Lifafa & Silver Coin"
+            >
+              <Mail className="w-3 h-3" />
+              <span>Shagun Lifafa</span>
+            </button>
             <span className="text-gold/40">|</span>
             <button
               onClick={() => setIsPortionCalcOpen(true)}
@@ -348,7 +367,24 @@ export default function Navbar() {
               >
                 Halwai Culinary Academy
               </Link>
+              <Link
+                href="/winter-specials"
+                onClick={() => setMobileMenuOpen(false)}
+                className="text-sm font-semibold text-saffron hover:text-dark-brown py-2 border-b border-cream-dark/60"
+              >
+                Winter Gajak, Gond &amp; Pinni
+              </Link>
               <div className="pt-2 flex flex-col gap-2.5">
+                <button
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    setIsLifafaOpen(true);
+                  }}
+                  className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-bold bg-amber-50 text-dark-brown border border-gold/40 shadow-sm"
+                >
+                  <Mail className="w-4 h-4 text-saffron" />
+                  <span>Custom Shagun Lifafa &amp; Coin</span>
+                </button>
                 <button
                   onClick={() => {
                     setMobileMenuOpen(false);
@@ -518,6 +554,12 @@ export default function Navbar() {
       <GuestPortionCalculatorModal
         isOpen={isPortionCalcOpen}
         onClose={() => setIsPortionCalcOpen(false)}
+      />
+
+      {/* Custom Shagun Lifafa & 999 Silver Coin Studio Modal */}
+      <ShagunLifafaModal
+        isOpen={isLifafaOpen}
+        onClose={() => setIsLifafaOpen(false)}
       />
     </header>
   );

@@ -171,6 +171,14 @@ export default function Footer() {
               </li>
               <li>
                 <Link
+                  href="/winter-specials"
+                  className="hover:text-saffron transition-colors"
+                >
+                  Winter Gajak, Gond &amp; Pinni
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/academy"
                   className="hover:text-saffron transition-colors"
                 >
