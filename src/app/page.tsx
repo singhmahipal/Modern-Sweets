@@ -24,6 +24,7 @@ import PurityCertificationsHub from '@/components/PurityCertificationsHub';
 import FarmToKadhaiLedger from '@/components/FarmToKadhaiLedger';
 import SustainabilityPledgeSection from '@/components/SustainabilityPledgeSection';
 import BulkQuoteEstimator from '@/components/BulkQuoteEstimator';
+import ConciergeDeskSection from '@/components/ConciergeDeskSection';
 import SweetProvenanceMap from '@/components/SweetProvenanceMap';
 import MithaiPairings from '@/components/MithaiPairings';
 import TastingSamplerSection from '@/components/TastingSamplerSection';
@@ -102,6 +103,9 @@ export default function Home() {
 
             {/* Celebration Bulk Budget & Return-Gift Estimator */}
             <BulkQuoteEstimator />
+
+            {/* Diplomatic & Executive Gifting Concierge */}
+            <ConciergeDeskSection />
 
             {/* ✨ Day 5: Traditional Sweets Across the 6 Indian Seasons */}
             <FestiveCalendar />

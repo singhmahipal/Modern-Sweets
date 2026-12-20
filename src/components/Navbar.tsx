@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ShoppingBag, Phone, Menu, X, Sparkles, MessageCircle, Heart, Truck, Gift, Compass, Crown, Scale, Users, Calculator, Mail, Leaf } from 'lucide-react';
+import { ShoppingBag, Phone, Menu, X, Sparkles, MessageCircle, Heart, Truck, Gift, Compass, Crown, Scale, Users, Calculator, Mail, Leaf, Coffee } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { useWishlist } from '@/context/WishlistContext';
 import MithaiRecommenderModal from './MithaiRecommenderModal';
@@ -19,6 +19,7 @@ import GroupGiftingModal from './GroupGiftingModal';
 import GuestPortionCalculatorModal from './GuestPortionCalculatorModal';
 import ShagunLifafaModal from './ShagunLifafaModal';
 import DryFruitBarModal from './DryFruitBarModal';
+import ElixirBarModal from './ElixirBarModal';
 
 export default function Navbar() {
   const { totalItems, setIsCartOpen, setIsOrderTrackerOpen } = useCart();
@@ -38,6 +39,7 @@ export default function Navbar() {
   const [isPortionCalcOpen, setIsPortionCalcOpen] = useState(false);
   const [isLifafaOpen, setIsLifafaOpen] = useState(false);
   const [isDryFruitBarOpen, setIsDryFruitBarOpen] = useState(false);
+  const [isElixirBarOpen, setIsElixirBarOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -168,6 +170,23 @@ export default function Navbar() {
               <Leaf className="w-3 h-3" />
               <span>Zero-Sugar</span>
             </Link>
+            <span className="text-gold/40">|</span>
+            <Link
+              href="/artisans"
+              className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/20 text-gold font-bold transition-all border border-gold/30"
+              title="Meet Our Master Halwais"
+            >
+              <span>Artisans</span>
+            </Link>
+            <span className="text-gold/40">|</span>
+            <button
+              onClick={() => setIsElixirBarOpen(true)}
+              className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/20 text-gold font-bold transition-all border border-gold/30"
+              title="Royal Thandai, Kesar Milk & Chai Elixir Bar"
+            >
+              <Coffee className="w-3 h-3" />
+              <span>Elixir Bar</span>
+            </button>
             <span className="text-gold/40">|</span>
             <button
               onClick={() => setIsDryFruitBarOpen(true)}
@@ -400,7 +419,24 @@ export default function Navbar() {
               >
                 Zero-Sugar &amp; Wellness Apothecary
               </Link>
+              <Link
+                href="/artisans"
+                onClick={() => setMobileMenuOpen(false)}
+                className="text-sm font-semibold text-saffron hover:text-dark-brown py-2 border-b border-cream-dark/60"
+              >
+                Master Halwai Artisans Guild
+              </Link>
               <div className="pt-2 flex flex-col gap-2.5">
+                <button
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    setIsElixirBarOpen(true);
+                  }}
+                  className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-bold bg-amber-50 text-dark-brown border border-gold/40 shadow-sm"
+                >
+                  <Coffee className="w-4 h-4 text-saffron" />
+                  <span>Royal Thandai &amp; Chai Elixir Bar</span>
+                </button>
                 <button
                   onClick={() => {
                     setMobileMenuOpen(false);
@@ -602,6 +638,12 @@ export default function Navbar() {
       <DryFruitBarModal
         isOpen={isDryFruitBarOpen}
         onClose={() => setIsDryFruitBarOpen(false)}
+      />
+
+      {/* Royal Thandai, Kesar Milk & Chai Elixir Bar Modal */}
+      <ElixirBarModal
+        isOpen={isElixirBarOpen}
+        onClose={() => setIsElixirBarOpen(false)}
       />
     </header>
   );

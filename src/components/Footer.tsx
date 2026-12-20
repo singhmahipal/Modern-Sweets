@@ -171,6 +171,14 @@ export default function Footer() {
               </li>
               <li>
                 <Link
+                  href="/artisans"
+                  className="hover:text-saffron transition-colors"
+                >
+                  Master Halwai Guild &amp; Ustads
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/wellness"
                   className="hover:text-saffron transition-colors"
                 >
