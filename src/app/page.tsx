@@ -32,6 +32,7 @@ import LiveBatchTracker from '@/components/LiveBatchTracker';
 import HyperlocalDispatchMap from '@/components/HyperlocalDispatchMap';
 import PincodeEstimator from '@/components/PincodeEstimator';
 import Testimonials from '@/components/Testimonials';
+import CustomerStoriesSection from '@/components/CustomerStoriesSection';
 import FAQSection from '@/components/FAQSection';
 import Footer from '@/components/Footer';
 import CartDrawer from '@/components/CartDrawer';
@@ -140,6 +141,9 @@ export default function Home() {
                 <PincodeEstimator />
               </div>
             </section>
+
+            {/* Royal Patron Celebrations & Stories */}
+            <CustomerStoriesSection />
 
             {/* Customer Reviews & Social Proof */}
             <Testimonials />

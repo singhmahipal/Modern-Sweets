@@ -171,6 +171,14 @@ export default function Footer() {
               </li>
               <li>
                 <Link
+                  href="/franchise"
+                  className="hover:text-saffron transition-colors"
+                >
+                  Franchise &amp; Boutique Partnerships
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/artisans"
                   className="hover:text-saffron transition-colors"
                 >
