@@ -12,6 +12,7 @@ import ProductCatalog from '@/components/ProductCatalog';
 import CustomBoxBuilder from '@/components/CustomBoxBuilder';
 import BoxCraftGallery from '@/components/BoxCraftGallery';
 import HeritageSection from '@/components/HeritageSection';
+import HeritageTimelineSection from '@/components/HeritageTimelineSection';
 import HalwaiReels from '@/components/HalwaiReels';
 import StatsSection from '@/components/StatsSection';
 import FestiveGifting from '@/components/FestiveGifting';
@@ -87,6 +88,9 @@ export default function Home() {
 
             {/* 40-Year Heritage & Story */}
             <HeritageSection />
+
+            {/* Interactive 1985–2026 Heritage Milestones Timeline */}
+            <HeritageTimelineSection />
 
             {/* Animated Heritage & Purity Stats Counter */}
             <StatsSection />

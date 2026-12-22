@@ -171,6 +171,14 @@ export default function Footer() {
               </li>
               <li>
                 <Link
+                  href="/careers"
+                  className="hover:text-saffron transition-colors"
+                >
+                  Careers &amp; Apprenticeships
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/press"
                   className="hover:text-saffron transition-colors"
                 >
