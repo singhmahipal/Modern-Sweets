@@ -171,6 +171,14 @@ export default function Footer() {
               </li>
               <li>
                 <Link
+                  href="/press"
+                  className="hover:text-saffron transition-colors"
+                >
+                  Press, Awards &amp; Media Kit
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/franchise"
                   className="hover:text-saffron transition-colors"
                 >

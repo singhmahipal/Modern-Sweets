@@ -33,6 +33,7 @@ import HyperlocalDispatchMap from '@/components/HyperlocalDispatchMap';
 import PincodeEstimator from '@/components/PincodeEstimator';
 import Testimonials from '@/components/Testimonials';
 import CustomerStoriesSection from '@/components/CustomerStoriesSection';
+import GlossarySection from '@/components/GlossarySection';
 import FAQSection from '@/components/FAQSection';
 import Footer from '@/components/Footer';
 import CartDrawer from '@/components/CartDrawer';
@@ -147,6 +148,9 @@ export default function Home() {
 
             {/* Customer Reviews & Social Proof */}
             <Testimonials />
+
+            {/* Interactive Halwai Culinary Glossary */}
+            <GlossarySection />
 
             {/* FAQs Accordion */}
             <FAQSection />

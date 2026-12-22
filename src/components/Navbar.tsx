@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ShoppingBag, Phone, Menu, X, Sparkles, MessageCircle, Heart, Truck, Gift, Compass, Crown, Scale, Users, Calculator, Mail, Leaf, Coffee, Bell } from 'lucide-react';
+import { ShoppingBag, Phone, Menu, X, Sparkles, MessageCircle, Heart, Truck, Gift, Compass, Crown, Scale, Users, Calculator, Mail, Leaf, Coffee, Bell, QrCode } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { useWishlist } from '@/context/WishlistContext';
 import MithaiRecommenderModal from './MithaiRecommenderModal';
@@ -21,6 +21,7 @@ import ShagunLifafaModal from './ShagunLifafaModal';
 import DryFruitBarModal from './DryFruitBarModal';
 import ElixirBarModal from './ElixirBarModal';
 import GiftReminderModal from './GiftReminderModal';
+import VoiceGreetingModal from './VoiceGreetingModal';
 
 export default function Navbar() {
   const { totalItems, setIsCartOpen, setIsOrderTrackerOpen } = useCart();
@@ -42,6 +43,7 @@ export default function Navbar() {
   const [isDryFruitBarOpen, setIsDryFruitBarOpen] = useState(false);
   const [isElixirBarOpen, setIsElixirBarOpen] = useState(false);
   const [isReminderOpen, setIsReminderOpen] = useState(false);
+  const [isVoiceGreetingOpen, setIsVoiceGreetingOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -188,6 +190,23 @@ export default function Navbar() {
             >
               <span>Franchise</span>
             </Link>
+            <span className="text-gold/40">|</span>
+            <Link
+              href="/press"
+              className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/20 text-gold font-bold transition-all border border-gold/30"
+              title="Press, Awards & Media Kit"
+            >
+              <span>Press</span>
+            </Link>
+            <span className="text-gold/40">|</span>
+            <button
+              onClick={() => setIsVoiceGreetingOpen(true)}
+              className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-400/20 hover:bg-amber-400 text-gold hover:text-dark-brown font-bold transition-all border border-gold/40"
+              title="Attach QR Voice or Video Greeting Card"
+            >
+              <QrCode className="w-3 h-3" />
+              <span>QR Greeting</span>
+            </button>
             <span className="text-gold/40">|</span>
             <button
               onClick={() => setIsReminderOpen(true)}
@@ -452,7 +471,24 @@ export default function Navbar() {
               >
                 Franchise &amp; Boutique Partnerships
               </Link>
+              <Link
+                href="/press"
+                onClick={() => setMobileMenuOpen(false)}
+                className="text-sm font-semibold text-saffron hover:text-dark-brown py-2 border-b border-cream-dark/60"
+              >
+                Press, Awards &amp; Media Kit
+              </Link>
               <div className="pt-2 flex flex-col gap-2.5">
+                <button
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    setIsVoiceGreetingOpen(true);
+                  }}
+                  className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-bold bg-amber-50 text-dark-brown border border-gold/40 shadow-sm"
+                >
+                  <QrCode className="w-4 h-4 text-saffron" />
+                  <span>QR Voice &amp; Video Greeting Card</span>
+                </button>
                 <button
                   onClick={() => {
                     setMobileMenuOpen(false);
@@ -686,6 +722,12 @@ export default function Navbar() {
       <GiftReminderModal
         isOpen={isReminderOpen}
         onClose={() => setIsReminderOpen(false)}
+      />
+
+      {/* Interactive QR Voice & Video Greeting Card Studio Modal */}
+      <VoiceGreetingModal
+        isOpen={isVoiceGreetingOpen}
+        onClose={() => setIsVoiceGreetingOpen(false)}
       />
     </header>
   );
